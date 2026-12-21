@@ -1,0 +1,6 @@
+# Data files (prices, scores, backtest results)
+data/
+
+# Python environment and caches
+.venv/
+__pycache__/
