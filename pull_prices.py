@@ -28,7 +28,7 @@ WIKI = {
 OUT = Path(__file__).resolve().parent / "data"   # always next to this script
 OUT.mkdir(exist_ok=True)
 
-YEARS = 3          # 1y lookback for scores + 1y backtest, plus buffer
+START_DATE = "2017-10-01"   # scores need 1y (252 trading days) of history before the 2019 backtest start
 BATCH = 25         # tickers per download call, keeps Yahoo happy
 
 
@@ -78,7 +78,7 @@ def download_chunk(chunk: list[str], tries: int = 3) -> pd.DataFrame | None:
         try:
             raw = yf.download(
                 chunk,
-                period=f"{YEARS}y",
+                start=START_DATE,
                 interval="1d",
                 auto_adjust=True,
                 group_by="ticker",

@@ -24,11 +24,11 @@ Dividing by volatility rewards stocks that rose steadily over stocks that rose w
 
 ### The backtest strategy
 
-1. Start with **$1,000**, split equally across the **top 30** ranked stocks, one year ago.
+1. Start with **$1,000**, split equally across the **top 30** ranked stocks at the start date (default: January 2019).
 2. **Re-score every month** (last trading day of the month).
 3. **Sell** any holding whose rank falls **below 60**.
 4. **Replace** each sold stock with the best-ranked stock not currently held, using the sale proceeds.
-5. Report the overall return after 1 year.
+5. Report total return, annualized return (CAGR), max drawdown and return by calendar year, compared with SPY.
 
 All of these numbers are settings at the top of the scripts and are easy to change.
 
@@ -74,7 +74,7 @@ pip install -r requirements.txt
 Run the three steps in order, with the virtual environment active:
 
 ```bash
-# 1. Download tickers and 3 years of daily prices (takes a few minutes)
+# 1. Download tickers and daily prices since late 2017 (takes a few minutes)
 python pull_prices.py
 
 # 2. Compute and rank momentum scores
@@ -117,7 +117,8 @@ To see which trades were taken, open `<universe>_backtest_trades.csv`. Rows with
 | Setting | File | Default | Description |
 |---|---|---|---|
 | `UNIVERSE` | all three scripts | `"sp500"` | `"sp500"` or `"sp400"`; must match in every file |
-| `YEARS` | `pull_prices.py` | `3` | Years of price history to download |
+| `START_DATE` | `pull_prices.py` | `"2017-10-01"` | First date of price history to download (scores need 1 year of history before the backtest starts) |
+| `BACKTEST_START` | `backtest_momentum.py` | `"2019-01-01"` | Backtest start date; set to `None` to test only the last year |
 | `START_CASH` | `backtest_momentum.py` | `1000` | Starting portfolio value |
 | `N_HOLD` | `backtest_momentum.py` | `30` | Number of stocks bought at the start |
 | `SELL_RANK` | `backtest_momentum.py` | `60` | Sell if rank is worse than this |
